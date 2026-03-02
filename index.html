@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tuğçe'ye Sürpriz</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: white;
+  background: linear-gradient(-45deg, #ff5f6d, #ffc371, #24c6dc, #514a9d);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+}
+@keyframes gradientBG {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%;}}
+h1 {font-size:28px; margin:0 20px; animation: fadeIn 2s forwards; opacity:0;}
+@keyframes fadeIn {to{opacity:1;}}
+.buttons{margin-top:20px;}
+button{font-size:20px; padding:12px 25px; margin:10px; border:none; cursor:pointer; border-radius:10px; transition: transform 0.3s;}
+button:hover{transform:scale(1.1);}
+#olur{background:green; color:white;}
+#olmaz{background:red; color:white;}
+.flying{position:absolute; bottom:-50px; font-size:24px; animation-name:fly; animation-iteration-count:infinite; pointer-events:none;}
+@keyframes fly{0%{transform:translateX(0) translateY(0) rotate(0deg);}50%{transform:translateX(30px) translateY(-400px) rotate(180deg);}100%{transform:translateX(-30px) translateY(-800px) rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<h1>
+Tuğçe<br>
+Geçmişte Yaşanan Herşey İçin Özür Dilerim<br>
+Bize Bir Şans Daha Ver<br>
+Tekrar Deneyelim
+</h1>
+
+<div class="buttons">
+  <button id="olur" onclick="olur()">Olur</button>
+  <button id="olmaz" onclick="olmaz()">Olmaz</button>
+</div>
+
+<audio id="muzik" src="sarki.mp3" loop></audio>
+<button id="playBtn" onclick="playMusic()" style="margin-top:20px; padding:10px 20px; font-size:18px;">Müziği Başlat 🎵</button>
+
+<script>
+// Uçan semboller
+function createFlying() {
+  const symbols = ['❤️','🦋','✨','💜','💛','💚','💙'];
+  const sym = symbols[Math.floor(Math.random()*symbols.length)];
+  const span = document.createElement('span');
+  span.className = 'flying';
+  span.style.left = Math.random()*window.innerWidth + 'px';
+  span.style.fontSize = 16+Math.random()*24 + 'px';
+  span.textContent = sym;
+  span.style.animationDuration = 8+Math.random()*6 + 's';
+  document.body.appendChild(span);
+  setTimeout(()=>span.remove(),14000);
+}
+setInterval(createFlying,300);
+
+// Müzik çalma fonksiyonu
+function playMusic() {
+  const audio = document.getElementById('muzik');
+  audio.play();
+  document.getElementById('playBtn').style.display = 'none';
+}
+
+// Olur fonksiyonu
+function olur() {
+  document.body.innerHTML = `<h1 style="font-size:50px;">Seni Çoookkk Seviyorummm ❤️</h1>`;
+  setInterval(createFlying,300);
+  document.body.appendChild(document.getElementById('muzik'));
+}
+
+// Olmaz fonksiyonu
+let olmazCount = 0;
+function olmaz() {
+  olmazCount++;
+  const olBtn = document.getElementById("olmaz");
+  const oBtn = document.getElementById("olur");
+
+  if(olmazCount===1){
+    olBtn.style.transform="scale(0.5)";
+    oBtn.style.transform="scale(1.6)";
+  } else {
+    olBtn.remove();
+    oBtn.style.position="fixed";
+    oBtn.style.top="0";
+    oBtn.style.left="0";
+    oBtn.style.width="100vw";
+    oBtn.style.height="100vh";
+    oBtn.style.fontSize="80px";
+    oBtn.style.borderRadius="0";
+  }
+}
+</script>
+
+</body>
+</html>
